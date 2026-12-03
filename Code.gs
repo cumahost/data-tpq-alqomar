@@ -1,22 +1,13 @@
 /**
  * ============================================================================
  * SISTEM PENDATAAN ULANG SANTRI - TPQ AL-QOMAR (DENPASAR, BALI)
- * Google Apps Script backend untuk formulir publik dan daftar admin terbatas.
+ * Google Apps Script backend untuk formulir dan daftar pendataan ulang.
  * ============================================================================
  */
 
 const SPREADSHEET_ID = '1naYiJwP2DBBp31j_82pQXRZs11GdsrI9kL4QLOu8MSI';
 const SHEET_NAME = 'Data Santri';
 const DATA_START_ROW = 6;
-
-/**
- * Isi dengan email Google pengurus yang diizinkan melihat daftar santri.
- * Endpoint daftar akan ditolak jika email aktif tidak tersedia atau tidak ada
- * dalam daftar ini. Jangan pernah mengirim nama santri ke endpoint publik.
- */
-const ALLOWED_VIEWER_EMAILS = [
-  // 'admin@example.com'
-];
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -138,18 +129,9 @@ function createJsonResponse(payload) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Email tidak dapat dikirim oleh pemanggil; hanya identitas sesi Google yang dipakai. */
-function getAuthorizedViewerEmail_() {
-  const email = Session.getActiveUser().getEmail().trim().toLowerCase();
-  const allowed = ALLOWED_VIEWER_EMAILS.map(function(item) {
-    return item.trim().toLowerCase();
-  });
-  return email && allowed.indexOf(email) !== -1 ? email : '';
-}
-
 /**
- * GET ?action=students mengembalikan hanya nama santri dan nama ayah, dan hanya
- * untuk email pengurus yang diizinkan. GET biasa hanya mengembalikan status API.
+ * GET ?action=students mengembalikan hanya nama santri dan nama ayah dari
+ * Google Sheet. Daftar ini dapat dilihat oleh siapa pun yang membuka halaman.
  */
 function doGet(e) {
   const action = e && e.parameter ? e.parameter.action : '';
@@ -161,14 +143,6 @@ function doGet(e) {
     });
   }
 
-  const email = getAuthorizedViewerEmail_();
-  if (!email) {
-    return createJsonResponse({
-      status: 'error',
-      message: 'Akses daftar santri hanya tersedia untuk pengurus yang diizinkan.'
-    });
-  }
-
   try {
     const sheet = getTargetSpreadsheet().getSheetByName(SHEET_NAME);
     if (!sheet || sheet.getLastRow() < DATA_START_ROW) {
@@ -176,6 +150,7 @@ function doGet(e) {
     }
 
     const count = sheet.getLastRow() - DATA_START_ROW + 1;
+    // C:H: Nama Santri berada di C dan Nama Ayah berada di H.
     const values = sheet.getRange(DATA_START_ROW, 3, count, 6).getDisplayValues();
     const data = values
       .filter(function(row) { return row[0].trim() && row[5].trim(); })
@@ -186,7 +161,7 @@ function doGet(e) {
   }
 }
 
-/** Public form submission endpoint. The table-reading endpoint remains restricted. */
+/** Endpoint POST untuk menerima data formulir dari halaman web. */
 function doPost(e) {
   const lock = LockService.getScriptLock();
   let lockAcquired = false;
