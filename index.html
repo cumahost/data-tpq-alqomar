@@ -417,6 +417,158 @@
       background-color: #d4ecdf;
     }
 
+    /* Tabel Daftar Santri Terdata */
+    .list-card {
+      margin-top: 22px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .list-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-title-wrap h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .count-badge {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(20, 108, 67, 0.25);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .list-desc {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .list-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 9px 13px !important;
+      font-size: 0.9rem !important;
+      text-transform: none !important;
+    }
+
+    .btn-refresh {
+      padding: 9px 14px;
+      background-color: #f4f8f6;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      background-color: var(--primary-soft);
+      border-color: var(--primary-mid);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .santri-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .santri-table thead {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .santri-table th {
+      padding: 11px 14px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.2px;
+    }
+
+    .santri-table th:first-child,
+    .santri-table td:first-child {
+      width: 52px;
+      text-align: center;
+    }
+
+    .santri-table tbody tr {
+      border-bottom: 1px solid #e6ede9;
+      transition: background-color 0.15s ease;
+    }
+
+    .santri-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .santri-table tbody tr:nth-child(even) {
+      background-color: #f9fcfa;
+    }
+
+    .santri-table tbody tr:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .santri-table td {
+      padding: 11px 14px;
+      vertical-align: middle;
+    }
+
+    .col-santri {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .col-ayah {
+      color: #36473f;
+    }
+
+    .table-empty {
+      text-align: center !important;
+      padding: 24px 16px !important;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
     footer {
       text-align: center;
       margin-top: 24px;
@@ -519,7 +671,7 @@
             <label for="namaAyah">
               <span>Nama Lengkap Ayah <span class="req">*</span></span>
             </label>
-            <input type="text" id="namaAyah" name="namaAyah" placeholder="Contoh: Rahmat Superman" required>
+            <input type="text" id="namaAyah" name="namaAyah" placeholder="Contoh: Rahmat SuperMAN" required>
           </div>
 
           <div class="grid-2">
@@ -562,7 +714,7 @@
             <label for="namaIbu">
               <span>Nama Lengkap Ibu <span class="req">*</span></span>
             </label>
-            <input type="text" id="namaIbu" name="namaIbu" placeholder="Contoh: Dewi Supermom" required>
+            <input type="text" id="namaIbu" name="namaIbu" placeholder="Contoh: Dewi SuperMOM" required>
           </div>
 
           <div class="grid-2">
@@ -607,7 +759,7 @@
             <textarea
               id="alamatDomisili"
               name="alamatDomisili"
-              placeholder="Contoh: Jl. Pulau Batanta No. 6, Dauh Puri Kauh, Denpasar Barat"
+              placeholder="Contoh: Jl. Pura Demak Gang IV No. 12, Pemecutan Klod, Denpasar Barat"
               required
             ></textarea>
             <div class="field-hint">Tuliskan nama jalan/gang, nomor rumah, dan lingkungan/kelurahan saat ini.</div>
@@ -634,6 +786,51 @@
       <button type="button" class="btn-again" onclick="resetForm()">
         + Input Data Santri Lainnya
       </button>
+    </section>
+
+    <!-- Daftar Santri yang Sudah Berhasil Mendata Ulang -->
+    <section id="registeredSection" class="form-card list-card" aria-labelledby="registeredHeading">
+      <div class="list-header">
+        <div class="list-title-wrap">
+          <span class="section-badge">✓</span>
+          <h2 id="registeredHeading">Santri yang Sudah Mendata Ulang</h2>
+        </div>
+        <span id="santriCountBadge" class="count-badge">Memuat data...</span>
+      </div>
+
+      <p class="list-desc">
+        Silakan periksa daftar di bawah ini. Jika nama ananda sudah tercantum, artinya pendataan ulang telah berhasil masuk.
+      </p>
+
+      <div class="list-toolbar">
+        <input
+          type="search"
+          id="searchSantri"
+          class="search-box"
+          placeholder="Cari nama santri atau nama ayah..."
+          aria-label="Cari nama santri atau nama ayah"
+        >
+        <button type="button" id="refreshListBtn" class="btn-refresh" onclick="loadRegisteredSantri()">
+          ↻ Muat Ulang
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="santri-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Lengkap Santri</th>
+              <th>Wali Santri (Ayah)</th>
+            </tr>
+          </thead>
+          <tbody id="santriTableBody">
+            <tr>
+              <td colspan="3" class="table-empty">Sedang memuat daftar santri...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>
@@ -754,6 +951,7 @@
 
         if (result.status === 'success') {
           renderSuccessSummary(payload, result.nomorUrut);
+          loadRegisteredSantri();
         } else {
           showError(result.message || 'Gagal menyimpan data. Silakan coba beberapa saat lagi.');
         }
@@ -814,6 +1012,88 @@
       document.getElementById('formSection').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    /**
+     * =========================================================================
+     * MEMUAT & MENAMPILKAN DAFTAR SANTRI YANG SUDAH MENDATA ULANG
+     * =========================================================================
+     */
+    let registeredSantriList = [];
+
+    async function loadRegisteredSantri() {
+      const tbody = document.getElementById('santriTableBody');
+      const badge = document.getElementById('santriCountBadge');
+      const refreshBtn = document.getElementById('refreshListBtn');
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'PASTE_URL_WEB_APP_GAS_ANDA_DI_SINI') {
+        badge.textContent = '0 Santri';
+        tbody.innerHTML = '<tr><td colspan="3" class="table-empty">URL server belum dikonfigurasi.</td></tr>';
+        return;
+      }
+
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Memuat...';
+
+      try {
+        const urlWithTimestamp = GAS_WEB_APP_URL + '?t=' + Date.now();
+        const response = await fetch(urlWithTimestamp, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const result = await response.json();
+
+        if (result.status === 'success' && Array.isArray(result.data)) {
+          registeredSantriList = result.data;
+          badge.textContent = 'Total: ' + registeredSantriList.length + ' Santri';
+          renderSantriTable();
+        } else {
+          badge.textContent = 'Gagal memuat';
+          tbody.innerHTML = '<tr><td colspan="3" class="table-empty">Tidak dapat memuat daftar santri saat ini.</td></tr>';
+        }
+      } catch (err) {
+        badge.textContent = 'Offline';
+        tbody.innerHTML = '<tr><td colspan="3" class="table-empty">Gagal terhubung ke server. Klik "Muat Ulang" untuk mencoba lagi.</td></tr>';
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = '↻ Muat Ulang';
+      }
+    }
+
+    function renderSantriTable() {
+      const tbody = document.getElementById('santriTableBody');
+      const keyword = (document.getElementById('searchSantri').value || '').trim().toLowerCase();
+
+      const filtered = registeredSantriList.filter(function(item) {
+        if (!keyword) return true;
+        return (
+          (item.namaSantri && item.namaSantri.toLowerCase().includes(keyword)) ||
+          (item.namaAyah && item.namaAyah.toLowerCase().includes(keyword))
+        );
+      });
+
+      if (registeredSantriList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="table-empty">Belum ada data santri yang masuk. Jadilah yang pertama mengisi formulir di atas.</td></tr>';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="table-empty">Nama "' + escapeHtml(keyword) + '" belum ditemukan di daftar. Silakan isi formulir di atas.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(item) {
+        return `
+          <tr>
+            <td>${escapeHtml(String(item.no))}</td>
+            <td class="col-santri">${escapeHtml(item.namaSantri)}</td>
+            <td class="col-ayah">${escapeHtml(item.namaAyah)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('searchSantri').addEventListener('input', renderSantriTable);
+    document.addEventListener('DOMContentLoaded', loadRegisteredSantri);
   </script>
 </body>
 </html>
